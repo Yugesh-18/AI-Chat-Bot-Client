@@ -1,0 +1,141 @@
+.hero {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8vh 1.5rem 4rem;
+  gap: 1.25rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 60% 45% at 50% 8%,
+    rgba(232, 163, 61, 0.14),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.hero__frequency {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  color: var(--amber);
+  text-transform: uppercase;
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.75rem, 7vw, 5rem);
+  line-height: 1.02;
+  margin: 0;
+  max-width: 16ch;
+}
+
+.hero__subtitle {
+  font-size: 1.05rem;
+  color: var(--cream-dim);
+  max-width: 34ch;
+  margin: 0 0 1.5rem;
+}
+
+.hero__console {
+  all: unset;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: min(92vw, 460px);
+  padding: 2rem 1.75rem 1.5rem;
+  border-radius: 18px;
+  background: linear-gradient(180deg, var(--panel-raised), var(--panel));
+  border: 1px solid var(--rule);
+  box-shadow: 0 30px 60px -25px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.hero__console:hover,
+.hero__console:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--amber-dim);
+  box-shadow: 0 34px 70px -25px rgba(0, 0, 0, 0.7), 0 0 0 1px var(--amber-dim);
+}
+
+.hero__console-meter {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 64px;
+}
+
+.hero__console-bar {
+  width: 6px;
+  height: var(--h);
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--amber), var(--teal));
+  opacity: 0.55;
+  animation: pulse 1.6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 90ms);
+}
+
+.hero__console:hover .hero__console-bar,
+.hero__console:focus-visible .hero__console-bar {
+  opacity: 1;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scaleY(0.55);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.hero__console-label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.35rem;
+  color: var(--cream);
+}
+
+.hero__console-light {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 10px 2px var(--amber-dim);
+}
+
+.hero__console-hint {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+}
+
+.hero__footnote {
+  font-size: 0.8rem;
+  color: var(--cream-dim);
+  max-width: 32ch;
+}
+
+@media (max-width: 480px) {
+  .hero__console {
+    padding: 1.5rem 1.25rem 1.25rem;
+  }
+}

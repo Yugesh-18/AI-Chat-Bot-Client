@@ -1,0 +1,58 @@
+:root {
+  --ink: #211526;
+  --panel: #2e1e35;
+  --panel-raised: #392640;
+  --cream: #f3e9d2;
+  --cream-dim: rgba(243, 233, 210, 0.6);
+  --amber: #e8a33d;
+  --amber-dim: rgba(232, 163, 61, 0.35);
+  --teal: #4d8c82;
+  --rule: rgba(243, 233, 210, 0.14);
+  --danger: #e05c4b;
+
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--cream);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
